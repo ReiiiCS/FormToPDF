@@ -248,6 +248,10 @@ pyinstaller --onefile servicereq.py
 
 **Note**: Make sure to include the template PDF file in the same directory as the executable.
 
+## Browser Demo
+
+The repository includes a separate browser-based demo for both forms in [`demo/`](demo/). It runs without a backend, generates PDFs in the visitor's browser, and does not submit or save form entries. To deploy it and add its Vercel URL to your website, see [`demo/README.md`](demo/README.md).
+
 ## Tips for Best Results
 
 1. **Fill all required fields** before generating the PDF

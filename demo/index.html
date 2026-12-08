@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Try the Fab Lab Bicol service request and job order forms in this browser-based demo."
+    />
+    <meta name="theme-color" content="#f5f7f4" />
+    <title>FormToPDF | Interactive Demo</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="FormToPDF demo home">
+          <span class="brand-mark" aria-hidden="true">F</span>
+          <span>Fab Lab Bicol <span class="brand-light">Forms</span></span>
+        </a>
+        <span class="demo-label"><span aria-hidden="true"></span> Interactive demo</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">FORM TO PDF</p>
+        <h1>See your form become a PDF.</h1>
+        <p class="intro-copy">
+          Try either form below and download a sample PDF, right from your browser.
+        </p>
+      </section>
+
+      <aside class="privacy-notice" aria-label="Demo privacy notice">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p>
+          <strong>Demo only — please use sample information.</strong>
+          Your entries stay in this browser. They are not submitted or saved; PDF files are
+          generated on your device.
+        </p>
+      </aside>
+
+      <nav class="form-tabs" aria-label="Choose a form">
+        <button class="tab-button is-active" id="tab-request" type="button" aria-selected="true" aria-controls="panel-request">
+          Service Request
+        </button>
+        <button class="tab-button" id="tab-billing" type="button" aria-selected="false" aria-controls="panel-billing">
+          Billing / Job Order
+        </button>
+      </nav>
+
+      <section class="form-panel" id="panel-request" role="tabpanel" aria-labelledby="tab-request">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">01 / SERVICE REQUEST</p>
+            <h2>Tell us what you need</h2>
+            <p>Explore the client profile and service details form.</p>
+          </div>
+          <div class="panel-actions">
+            <button class="button button-quiet" id="sample-request" type="button">Fill sample</button>
+            <button class="button button-quiet" id="reset-request" type="button">Clear form</button>
+          </div>
+        </div>
+
+        <form id="request-form">
+          <fieldset>
+            <legend><span>1</span> Client information</legend>
+            <div class="form-grid">
+              <label>
+                Date requested
+                <input name="date_requested" type="date" />
+              </label>
+              <label class="checkbox-label consent">
+                <input name="consent" type="checkbox" />
+                <span>I agree to the Data Privacy Act of 2012</span>
+              </label>
+              <label>
+                Name
+                <input name="name" type="text" autocomplete="off" />
+              </label>
+              <label>
+                Address
+                <input name="address" type="text" autocomplete="off" />
+              </label>
+              <label>
+                Contact number
+                <input name="contact_no" type="text" autocomplete="off" />
+              </label>
+              <label>
+                Age
+                <input name="age" type="text" inputmode="numeric" autocomplete="off" />
+              </label>
+              <fieldset class="nested-fieldset">
+                <legend>Gender</legend>
+                <div class="choice-list">
+                  <label class="checkbox-label"><input name="gender" type="radio" value="Male" /> Male</label>
+                  <label class="checkbox-label"><input name="gender" type="radio" value="Female" /> Female</label>
+                  <label class="checkbox-label"><input name="gender" type="radio" value="Prefer not to say" /> Prefer not to say</label>
+                </div>
+              </fieldset>
+              <fieldset class="nested-fieldset">
+                <legend>Work / position / designation</legend>
+                <div class="choice-list">
+                  <label class="checkbox-label"><input name="position" type="radio" value="Student" /> Student</label>
+                  <label class="checkbox-label"><input name="position" type="radio" value="MSME/Entrepreneur" /> MSME / Entrepreneur</label>
+                  <label class="checkbox-label"><input name="position" type="radio" value="Teacher" /> Teacher</label>
+                  <label class="checkbox-label"><input name="position" type="radio" value="Hobbyist" /> Hobbyist</label>
+                  <label class="checkbox-label"><input name="position" type="radio" value="Other" /> Other</label>
+                </div>
+                <label class="sub-field">
+                  If other, specify
+                  <input name="position_other" type="text" autocomplete="off" />
+                </label>
+              </fieldset>
+              <label>
+                Company / affiliation
+                <input name="company" type="text" autocomplete="off" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span>2</span> Service details</legend>
+            <div class="form-grid">
+              <fieldset class="nested-fieldset full-width">
+                <legend>Service requested</legend>
+                <div class="choice-list">
+                  <label class="checkbox-label"><input name="training" type="checkbox" /> Training / Tour / Orientation</label>
+                  <label class="checkbox-label"><input name="product_design" type="checkbox" /> Product / Design / Consultation</label>
+                  <label class="checkbox-label"><input name="equipment" type="checkbox" /> Equipment</label>
+                </div>
+              </fieldset>
+              <fieldset class="nested-fieldset full-width">
+                <legend>Equipment</legend>
+                <div class="equipment-grid">
+                  <label class="checkbox-label"><input name="3d_printer" type="checkbox" /> 3D Printer</label>
+                  <label class="checkbox-label"><input name="embroidery_one" type="checkbox" /> Embroidery Machine (One head)</label>
+                  <label class="checkbox-label"><input name="3d_scanner" type="checkbox" /> 3D Scanner</label>
+                  <label class="checkbox-label"><input name="embroidery_four" type="checkbox" /> Embroidery Machine (Four Heads)</label>
+                  <label class="checkbox-label"><input name="laser_cutting" type="checkbox" /> Laser Cutting Machine</label>
+                  <label class="checkbox-label"><input name="flatbed_cutter" type="checkbox" /> Flatbed Cutter</label>
+                  <label class="checkbox-label"><input name="print_cut" type="checkbox" /> Print and Cut Machine</label>
+                  <label class="checkbox-label"><input name="vacuum_forming" type="checkbox" /> Vacuum Forming</label>
+                  <label class="checkbox-label"><input name="cnc_big" type="checkbox" /> CNC Machine (Big)</label>
+                  <label class="checkbox-label"><input name="water_jet" type="checkbox" /> Water Jet Machine</label>
+                  <label class="checkbox-label"><input name="cnc_small" type="checkbox" /> CNC Machine (Small)</label>
+                  <label class="checkbox-label"><input name="hand_tools" type="checkbox" /> Hand Tools</label>
+                  <label class="checkbox-label"><input name="vinyl_cutter" type="checkbox" /> Vinyl Cutter</label>
+                  <label class="checkbox-label"><input name="other_equipment" type="checkbox" /> Other equipment</label>
+                </div>
+                <div class="form-grid compact-grid">
+                  <label>
+                    Hand tools, specify
+                    <input name="hand_tools_specify" type="text" autocomplete="off" />
+                  </label>
+                  <label>
+                    Other equipment, specify
+                    <input name="other_equipment_specify" type="text" autocomplete="off" />
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset class="nested-fieldset full-width">
+                <legend>Consultation mode</legend>
+                <div class="choice-list">
+                  <label class="checkbox-label"><input name="consultation_virtual" type="checkbox" /> Virtual</label>
+                  <label class="checkbox-label"><input name="consultation_face" type="checkbox" /> Face to face</label>
+                </div>
+              </fieldset>
+              <label>
+                Preferred schedule
+                <input name="schedule" type="text" autocomplete="off" />
+              </label>
+              <label>
+                Equipment utilization schedule
+                <input name="equipment_schedule" type="text" autocomplete="off" />
+              </label>
+              <label class="full-width">
+                Describe the work requested
+                <textarea name="work_description" rows="4"></textarea>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span>3</span> Signature information</legend>
+            <div class="form-grid">
+              <label>
+                Date
+                <input name="signature_date" type="date" />
+              </label>
+              <label>
+                Client name
+                <input name="client_name" type="text" autocomplete="off" />
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-footer">
+            <p class="form-status" id="request-status" role="status" aria-live="polite"></p>
+            <button class="button button-primary" type="submit">Download service request PDF <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="form-panel" id="panel-billing" role="tabpanel" aria-labelledby="tab-billing" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">02 / BILLING &amp; JOB ORDER</p>
+            <h2>Build a job order</h2>
+            <p>Add client details and up to four service line items.</p>
+          </div>
+          <div class="panel-actions">
+            <button class="button button-quiet" id="sample-billing" type="button">Fill sample</button>
+            <button class="button button-quiet" id="reset-billing" type="button">Clear form</button>
+          </div>
+        </div>
+
+        <form id="billing-form">
+          <fieldset>
+            <legend><span>1</span> Client information</legend>
+            <div class="form-grid">
+              <label>
+                Client name
+                <input name="client_name" type="text" autocomplete="off" />
+              </label>
+              <label>
+                Address
+                <input name="address" type="text" autocomplete="off" />
+              </label>
+              <label>
+                Contact number
+                <input name="contact_number" type="text" autocomplete="off" />
+              </label>
+              <label>
+                Job order number
+                <input name="number" type="text" autocomplete="off" />
+              </label>
+              <label>
+                Date
+                <input name="date" type="date" />
+              </label>
+              <fieldset class="nested-fieldset">
+                <legend>Client type</legend>
+                <div class="choice-list">
+                  <label class="checkbox-label"><input name="is_student" type="checkbox" /> Student</label>
+                  <label class="checkbox-label"><input name="is_msme" type="checkbox" /> MSME</label>
+                  <label class="checkbox-label"><input name="is_other" type="checkbox" /> Other</label>
+                </div>
+                <label class="sub-field">
+                  If other, specify
+                  <input name="other_text" type="text" autocomplete="off" />
+                </label>
+              </fieldset>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span>2</span> Service details</legend>
+            <div class="form-grid">
+              <label class="full-width">
+                Service description
+                <input name="service_description" type="text" autocomplete="off" />
+              </label>
+            </div>
+            <div class="table-wrap">
+              <table class="items-table">
+                <thead>
+                  <tr><th scope="col">Item</th><th scope="col">Unit</th><th scope="col">Rate</th><th scope="col">Total</th><th scope="col"><span class="sr-only">Remove</span></th></tr>
+                </thead>
+                <tbody id="billing-items"></tbody>
+              </table>
+            </div>
+            <div class="items-controls">
+              <button class="button button-quiet" id="add-item" type="button">+ Add item</button>
+              <p>Up to 4 items. Overall total updates as you type.</p>
+            </div>
+            <div class="overall-total">
+              <span>Overall total</span>
+              <output id="overall-total">0.00</output>
+            </div>
+          </fieldset>
+          <div class="form-footer">
+            <p class="form-status" id="billing-status" role="status" aria-live="polite"></p>
+            <button class="button button-primary" type="submit">Download job order PDF <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="site-footer">
+        <p>FormToPDF demo <span>·</span> No submissions are collected.</p>
+        <a href="https://vercel.com/docs" target="_blank" rel="noreferrer">Hosted on Vercel</a>
+      </footer>
+    </main>
+    <noscript>This interactive demo requires JavaScript to generate PDFs in your browser.</noscript>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
